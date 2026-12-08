@@ -121,7 +121,9 @@
     const date = (label, v) => `<span class="tag${v === "tbd" ? " tbd" : ""}">${label} <b>${v}</b></span>`;
 
     // Zeitraum aus dem Personen-Dashboard: Monate, in denen die verknüpften Zeilen Tage haben
-    const src = P.dashboards[D.fromDash];
+    // fromDash darf ein Schlüssel oder eine Liste sein (z. B. Q4/26 + Q1/27 hintereinander)
+    const srcs = [].concat(D.fromDash || []).map((k) => P.dashboards[k]).filter(Boolean);
+    const src = srcs.length ? { months: srcs.flatMap((s) => s.months), rows: srcs.flatMap((s) => s.rows) } : null;
     function period(c, p) {
       if ((c.when || {})[p.id]) return c.when[p.id];
       const ids = (c.from || {})[p.id];
