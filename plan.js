@@ -75,7 +75,8 @@ window.PLAN = {
         { id: "r_einsamkeit-kampagne",    s: "sparks", n: "Einsamkeit · Kampagne",    sub: "Steuerung, Umsetzung Agentur",           p: { dez: 1 }, ag: { dez: 2 }, prio: true },
         { id: "r_mythos-support",         s: "sparks", n: "Mythos · Support",         sub: "Marktplatz · Release 15.2.",             p: { dez: 2 }, prio: true },
         { id: "r_mythos-kampagne",        s: "sparks", n: "Mythos · Kampagne",        sub: "Steuerung, Umsetzung Agentur",           p: { dez: 1 }, ag: { dez: 2 }, prio: true },
-        { id: "r_klassenrat-support",     s: "sparks", n: "Klassenrat · Interactive", sub: "Marktplatz · Einarbeitung Dez · Release 5.2.", p: { dez: 1 } }
+        { id: "r_klassenrat-support",     s: "sparks", n: "Klassenrat · Interactive", sub: "Marktplatz · Einarbeitung Dez · Release 5.2.", p: { dez: 1 } },
+        { id: "r_klassenrat-marketing",   s: "sparks", n: "Klassenrat · Marketing",   sub: "erst im Jan · wird in Q1/27 geplant",    p: {} }
       ],
 
       // Wer übernimmt was (Listen unter der Tabelle)
@@ -85,11 +86,11 @@ window.PLAN = {
           { t: "Einsamkeit · Game", v: "2 T", s: "Dez" }
         ],
         agentur: [
-          { t: "Einsamkeit · Kampagne", v: "2 T", s: "Dez · weitere 2 T im Jan (Q1/27)" },
-          { t: "Mythos · Kampagne",     v: "2 T", s: "Dez · weitere 2 T im Jan (Q1/27)" }
+          { t: "Einsamkeit · Kampagne", v: "2 T", s: "Dez · Jan wird in Q1/27 geplant" },
+          { t: "Mythos · Kampagne",     v: "2 T", s: "Dez · Jan wird in Q1/27 geplant" }
         ],
         team: [
-          { t: "Pitch V1",            v: "bis Feb",    s: "MA liefert 2 T im Nov, 1 T im Dez, 1 T im Jan (Q1/27)" },
+          { t: "Pitch V1",            v: "bis Feb",    s: "MA liefert 2 T im Nov, 1 T im Dez, Jan wird in Q1/27 geplant" },
           { t: "Influencer Kampagne", v: "inhaltlich", s: "MA macht 2 T Direction im Nov" }
         ]
       },
@@ -106,14 +107,19 @@ window.PLAN = {
     /* ---------------------------------------------------------------
        Personen-Dashboard Q1/27: nächste Planung von member1
        Eigene Zeilen-ids (q1-…), damit die Ist-Stunden je Quartal getrennt
-       zählen. Ausnahme r_klassenrat-marketing: lag nur im Januar und ist
-       samt bisheriger Stunden hierher umgezogen.
+       zählen. Bisher nur die laufenden Pakete; DS · Strat und DS · Sparks
+       stehen als leere Überschriften da und werden im Januar geplant.
+       Januar-Werte aus der alten Planung (Okt–Jan), als Merkzettel:
+         Pitch V1 1 T · Einsamkeit-Kampagne 1 T + Agentur 2 T ·
+         Mythos-Support 1 T · Mythos-Kampagne 1 T + Agentur 2 T ·
+         Klassenrat-Interactive 2 T · Klassenrat-Marketing 1 T
        --------------------------------------------------------------- */
     q1: {
       type: "person",
       title: "member1",
       tab: "Q1/27",
       freelanceBudget: 0,      // noch nicht festgelegt
+      emptyNote: "wird im Januar geplant",
 
       // cap ohne Urlaub; Feb/Mär = Arbeitstage abzüglich 8.3. (Frauentag Berlin) und Ostern 26./29.3.
       months: [
@@ -131,30 +137,13 @@ window.PLAN = {
       rows: [
         { id: "q1-other-stuff",         s: "base",   n: "Other stuff",              sub: "Sonstiges, ungeplant",                 p: {} },
         { id: "q1-meetings",            s: "base",   n: "Meetings",                 sub: "0,5 T pro Woche",                      p: { jan: 1.5, feb: 2, "mär": 2 } },
-        { id: "q1-support-marketing",   s: "base",   n: "Support-Marketing",        sub: "0,5 T pro Woche, getimeboxed",         p: { jan: 1.5, feb: 2, "mär": 2 } },
-
-        { id: "q1-pitch-v1",            s: "strat",  n: "Pitch V1",                 sub: "eher Brandbook-Input · bis Feb",       p: { jan: 1 } },
-
-        { id: "q1-einsamkeit-kampagne", s: "sparks", n: "Einsamkeit · Kampagne",    sub: "Steuerung, Umsetzung Agentur · Release 15.1.", p: { jan: 1 }, ag: { jan: 2 } },
-        { id: "q1-mythos-support",      s: "sparks", n: "Mythos · Support",         sub: "Marktplatz · Release 15.2.",           p: { jan: 1 } },
-        { id: "q1-mythos-kampagne",     s: "sparks", n: "Mythos · Kampagne",        sub: "Steuerung, Umsetzung Agentur",         p: { jan: 1 }, ag: { jan: 2 } },
-        { id: "q1-klassenrat-interactive", s: "sparks", n: "Klassenrat · Interactive", sub: "Marktplatz · Release 5.2.",          p: { jan: 2 } },
-        { id: "r_klassenrat-marketing", s: "sparks", n: "Klassenrat · Marketing",   sub: "",                                     p: { jan: 1 } }
+        { id: "q1-support-marketing",   s: "base",   n: "Support-Marketing",        sub: "0,5 T pro Woche, getimeboxed",         p: { jan: 1.5, feb: 2, "mär": 2 } }
       ],
 
-      outsourcing: {
-        freelance: [],
-        agentur: [
-          { t: "Einsamkeit · Kampagne", v: "2 T", s: "Jan · MA steuert mit 1 T" },
-          { t: "Mythos · Kampagne",     v: "2 T", s: "Jan · MA steuert mit 1 T" }
-        ],
-        team: [
-          { t: "Pitch V1", v: "bis Feb", s: "MA liefert 1 T im Jan" }
-        ]
-      },
+      outsourcing: { freelance: [], agentur: [], team: [] },
 
       notes: [
-        "<b>Entwurf:</b> Januar aus der bisherigen Planung übernommen, Februar und März sind noch offen. Laufende Pakete sind mit 0,5 T pro Woche vorbelegt.",
+        "<b>Entwurf:</b> Nur die laufenden Pakete sind übernommen (0,5 T pro Woche). DS · Strat und DS · Sparks werden im Januar geplant.",
         "<b>Kapazität:</b> Urlaub noch nicht abgezogen. 8.3. (Frauentag, Berlin) und Ostern 26./29.3. sind schon raus.",
         "<b>Ausgleichstage:</b> 5 T aus 2026 sind offen und müssen 2027 genommen werden.",
         "<b>Releases:</b> Einsamkeit 15.1. · Klassenrat W1 Feb (5.2.) · Mythos 15.2."

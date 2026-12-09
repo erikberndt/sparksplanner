@@ -42,12 +42,17 @@
       M.map((m) => `<th class="m mc m-${m.k}"><span class="mn">${m.n}</span><span class="md">${m.d} · ${m.cap} AT</span></th>`).join("") +
       `<th class="ist"><span class="mn">Ist</span><span class="md" id="trk-state">Stunden · lädt …</span></th></tr></thead><tbody>`;
 
+    // Streams in fester Reihenfolge; ein Stream ohne Pakete erscheint nur als Überschrift
+    // mit Hinweis (D.emptyNote, z. B. „wird im Januar geplant“)
+    const ordered = Object.keys(D.streams).flatMap((s) => ROWS.filter((r) => r.s === s));
+    for (const s of Object.keys(D.streams)) if (!ROWS.some((r) => r.s === s)) ordered.push({ s, empty: true });
     let last = "";
-    for (const r of ROWS) {
+    for (const r of Object.keys(D.streams).flatMap((s) => ordered.filter((x) => x.s === s))) {
       if (r.s !== last) {
         last = r.s;
         h += `<tr class="grp"><td colspan="${cols}"><i style="background:${css(D.streams[r.s].c)}"></i>${D.streams[r.s].n}</td></tr>`;
       }
+      if (r.empty) { h += `<tr class="empty"><td colspan="${cols}">${D.emptyNote || "noch nicht geplant"}</td></tr>`; continue; }
       h += `<tr><td class="lab"><span class="t">${r.n}</span>` +
         (P.showPrio && (r.prio || r.blocker) ? `<span class="badge prio">PRIO</span>` : "") +
         (r.deprio === true ? `<span class="badge deprio">DEPRIO</span>` : "") +
@@ -85,12 +90,13 @@
       `<div class="legend">${legend}</div>` +
       `<div class="mtabs" id="mtabs" role="tablist" aria-label="Monat wählen"></div>` +
       `<section class="panel scroll" aria-label="Monatsplanung"><table id="tbl">${h}</table></section>` +
-      `<div class="grid2">` +
-        `<section class="panel pad"><h3><span>Freelance</span><span>${nf(flUsed)} / ${D.freelanceBudget} T</span></h3><ul class="l">` +
-          O.freelance.map(li).join("") + li({ t: "Noch frei", v: nf(D.freelanceBudget - flUsed) + " T", s: "Reserve" }) + `</ul></section>` +
-        `<section class="panel pad"><h3><span>Agentur</span></h3><ul class="l">${O.agentur.map(li).join("")}</ul></section>` +
-        `<section class="panel pad"><h3><span>Andere Teammitglieder</span></h3><ul class="l">${O.team.map(li).join("")}</ul></section>` +
-      `</div>` +
+      // Listen unter der Tabelle nur, wenn etwas drinsteht
+      ((D.freelanceBudget || O.freelance.length || O.agentur.length || O.team.length) ? `<div class="grid2">` +
+        ((D.freelanceBudget || O.freelance.length) ? `<section class="panel pad"><h3><span>Freelance</span><span>${nf(flUsed)} / ${D.freelanceBudget} T</span></h3><ul class="l">` +
+          O.freelance.map(li).join("") + li({ t: "Noch frei", v: nf(D.freelanceBudget - flUsed) + " T", s: "Reserve" }) + `</ul></section>` : "") +
+        (O.agentur.length ? `<section class="panel pad"><h3><span>Agentur</span></h3><ul class="l">${O.agentur.map(li).join("")}</ul></section>` : "") +
+        (O.team.length ? `<section class="panel pad"><h3><span>Andere Teammitglieder</span></h3><ul class="l">${O.team.map(li).join("")}</ul></section>` : "") +
+      `</div>` : "") +
       `<ul class="notes">${D.notes.map((n) => `<li>${n}</li>`).join("")}</ul>`;
 
     /* Monatsauswahl (nur schmale Bildschirme): immer nur ein Monat sichtbar */
