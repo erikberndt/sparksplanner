@@ -10,6 +10,7 @@ Planungs-Dashboards und geteiltes Stunden-Tracking für Digital Sparks (Educatio
   - `PLAN.trackIds(d)` = Stunden-Schlüssel (nur `person`), von Seite UND Server genutzt
 - Mehrere Dashboards je Konto → Tabs `#dtabs` (localStorage `sp-dash-<user>`). member1: `person` = Q4/26 (Okt–Dez), `q1` = Q1/27 (Jan–Mär, eigene Zeilen-ids `q1-…`, Ist je Quartal getrennt; `r_klassenrat-marketing` ist komplett nach Q1 umgezogen)
 - `fromDash` im Kurs-Dashboard darf eine Liste sein (`["person","q1"]`), Monate werden hintereinander gehängt
+- Toast unten bei „Speicher nicht erreichbar“ bzw. „Speichern fehlgeschlagen“; Ist zeigt dann „– h“ statt „0 h“, Import gesperrt, neuer Versuch alle 30 s
 - `api/keepalive.js` + `vercel.json`-Cron (täglich 6:17 UTC): kleine Leseabfrage, damit Supabase (Gratis-Tarif) nicht nach 7 Tagen ohne Zugriff pausiert
 - `api/hours.js`: Supabase REST, Tabelle `ds_hours`, RPC `ds_add_hours`; erlaubte ids je Konto via `api/_plan.js` (lädt plan.js mit Fake-`window`). Stunden in halben Schritten (`numeric(7,1)`, Klick = ±0,5 h)
 - `api/_supabase.js`: gemeinsamer REST-Zugriff; RLS an ohne Policies → nur Server-Key

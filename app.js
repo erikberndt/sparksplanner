@@ -214,18 +214,19 @@
      ================================================================= */
   let cur = { key: null, track: [], sums: [] };
   let hours = {};
+  let loaded = false;         // false = Stunden noch nicht vom Server geholt → „–“ statt „0 h“
 
   function paint() {
     for (const t of cur.track) {
       const v = hours[t.id] || 0, d = v - t.plan;
-      $("val-" + t.id).textContent = nf(v) + " h";
+      $("val-" + t.id).textContent = loaded ? nf(v) + " h" : "– h";
       $("cmp-" + t.id).innerHTML = (t.plan ? `von ${nf(t.plan)} h` : "nicht geplant") +
-        (t.plan && d > 0 ? ` · <b style="color:var(--over)">+${nf(d)} h</b>` : "");
+        (loaded && t.plan && d > 0 ? ` · <b style="color:var(--over)">+${nf(d)} h</b>` : "");
     }
     for (const s of cur.sums) {
       const tv = s.ids.reduce((a, id) => a + (hours[id] || 0), 0);
       const tp = cur.track.filter((t) => s.ids.includes(t.id)).reduce((a, t) => a + t.plan, 0);
-      $(s.el).innerHTML = `${nf(tv)} / ${nf(tp)} h<div class="meter"><i style="width:${tp ? Math.min(tv / tp, 1) * 100 : 0}%;background:${css(tv > tp ? "--over" : "--strat")}"></i></div>`;
+      $(s.el).innerHTML = `${loaded ? nf(tv) : "–"} / ${nf(tp)} h<div class="meter"><i style="width:${tp ? Math.min(tv / tp, 1) * 100 : 0}%;background:${css(tv > tp ? "--over" : "--strat")}"></i></div>`;
     }
   }
 
@@ -236,7 +237,37 @@
   const queued = {};          // noch nicht gesendete Differenzen je Paket
   let timer = null, sending = false;
   const state = (t) => { const el = $("trk-state"); if (el) el.textContent = t; };
-  const take = (d) => { for (const t of cur.track) hours[t.id] = Number(d[t.id]) || 0; paint(); };
+  const take = (d) => { for (const t of cur.track) hours[t.id] = Number(d[t.id]) || 0; loaded = true; paint(); };
+
+  /* Hinweis unten (Toast), wenn der Speicher nicht erreichbar ist – damit es nicht
+     so aussieht, als wären die Stunden weg. Verschwindet, sobald es wieder klappt. */
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  toast.hidden = true;
+  toast.innerHTML = `<p><b></b><span></span></p><button type="button">Erneut versuchen</button>`;
+  document.body.append(toast);
+  toast.querySelector("button").addEventListener("click", () => retry());
+  function notify(head, text) {
+    toast.querySelector("b").textContent = head;
+    toast.querySelector("span").textContent = text;
+    toast.hidden = false;
+  }
+  const unnotify = () => { toast.hidden = true; };
+  const OFFLINE = ["Datenbank gerade nicht erreichbar.",
+    "Deine Stunden sind nicht verloren, sie können nur gerade nicht geladen werden. Eintragen ist so lange gesperrt. Neuer Versuch alle 30 Sekunden."];
+
+  // Speicher wieder da bzw. weg: Knöpfe, Kopfzeile und Toast passend setzen
+  function ready(ok) {
+    if (document.body.classList.contains("locked")) return;
+    dash.querySelectorAll(".ctr button").forEach((b) => { b.disabled = !ok; });
+    if (ok) { state("Stunden · 1 Klick = ½ h"); unnotify(); }
+    else { state("Stunden · Speicher nicht erreichbar"); notify(...OFFLINE); }
+  }
+  async function retry() {
+    const key = cur.key, ok = await load();
+    if (cur.key === key && ok !== undefined) ready(ok);
+  }
 
   // Server hat die Sitzung abgelehnt: Grund fürs Login-Fenster
   const kicked = async (r) => {
@@ -276,7 +307,13 @@
       take(await r.json());
       state("Stunden · gespeichert");
     } catch (e) {
+      // nicht gespeichert: Anzeige auf den Serverstand zurücksetzen, nichts still verschlucken
+      sending = false;
       state("Speichern fehlgeschlagen");
+      notify("Speichern fehlgeschlagen.", "Die letzte Änderung ist nicht angekommen. Bisher gespeicherte Stunden sind nicht betroffen. Bitte gleich noch einmal eintragen.");
+      dash.querySelectorAll(".ctr button").forEach((b) => { b.disabled = true; });
+      setTimeout(retry, 3000);
+      return;
     }
     sending = false;
   }
@@ -296,8 +333,8 @@
   });
 
   // Stand anderer Personen regelmäßig nachladen
-  setInterval(() => { if (!document.hidden) load(); }, 30000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  setInterval(() => { if (!document.hidden) retry(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) retry(); });
 
   /* =================================================================
      Dashboards anzeigen und umschalten
@@ -309,21 +346,17 @@
     const D = P.dashboards[key];
     cur = { key, ...RENDER[D.type](D) };
     hours = {};
+    loaded = false;
     title.textContent = D.title;
     document.title = `${D.title} · sparksplanner`;
     document.querySelectorAll("#dtabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === key));
     try { localStorage.setItem("sp-dash-" + me, key); } catch (e) {}
     paint();
     $("io").hidden = !cur.track.length;     // Export/Import nur mit Stunden-Tracking
-    if (!cur.track.length) return;
+    if (!cur.track.length) { unnotify(); return; }
     const ok = await load();
     if (cur.key !== key) return;            // inzwischen umgeschaltet
-    if (ok) {
-      dash.querySelectorAll(".ctr button").forEach((b) => { b.disabled = false; });
-      state("Stunden · 1 Klick = ½ h");
-    } else if (!document.body.classList.contains("locked")) {
-      state("Stunden · Speicher nicht erreichbar");
-    }
+    ready(Boolean(ok));
   }
 
   /* =================================================================
@@ -339,6 +372,7 @@
     me = null;
     cur = { key: null, track: [], sums: [] };
     document.body.classList.add("locked");
+    unnotify();
     dash.innerHTML = "";
     $("dtabs").innerHTML = "";
     title.textContent = "";
@@ -358,7 +392,11 @@
       `<button type="button" id="logout">Abmelden</button>`;
     $("who-name").textContent = u ? u.n : user;
     $("export").addEventListener("click", exportHours);
-    $("import").addEventListener("click", () => $("import-file").click());
+    $("import").addEventListener("click", () => {
+      // ohne geladene Stunden kein Import: man sähe nicht, was überschrieben wird
+      if (!loaded) { notify(...OFFLINE); return; }
+      $("import-file").click();
+    });
     $("logout").addEventListener("click", async () => {
       if (timer) await flush();
       try { await fetch(LOGIN, { method: "DELETE" }); } catch (e) {}

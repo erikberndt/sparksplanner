@@ -161,3 +161,14 @@ body:not(.locked) .gate{display:none}
   .khead{padding:16px}
   .khead h2{font-size:22px}
 }
+
+/* Toast: Speicher nicht erreichbar / Speichern fehlgeschlagen (unten, über dem Inhalt) */
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:min(560px,calc(100vw - 32px));display:flex;gap:14px;align-items:center;padding:12px 14px 12px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-left:4px solid var(--warn);border-radius:10px;box-shadow:0 10px 30px color-mix(in srgb,#000 25%,transparent)}
+.toast[hidden]{display:none}
+.toast p{margin:0;flex:1;font-size:13.5px;line-height:1.45}
+.toast b{display:block;font-weight:600}
+.toast span{color:var(--muted)}
+.toast button{flex:none;font:500 13px var(--f-body);height:32px;padding:0 12px;border:1px solid var(--line-strong);border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}
+.toast button:hover{background:color-mix(in srgb,var(--bg) 70%,var(--surface))}
+@media (max-width:520px){.toast{flex-direction:column;align-items:stretch}.toast button{align-self:flex-end}}
+body.locked .toast{display:none}
