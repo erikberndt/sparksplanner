@@ -144,7 +144,7 @@ window.PLAN = {
         { id: "q1-ui-branding",          s: "strat",  n: "UI Branding",                sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
         { id: "q1-landing-page-iteration", s: "strat", n: "Landing Page · Iteration",  sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
 
-        { id: "q1-einsamkeit-content",   s: "sparks", n: "Einsamkeit · Spark Content", sub: "bis 18.1. · Studi 3 T",                             p: { jan: 1 }, fl: { jan: 3 } },
+        { id: "q1-einsamkeit-content",   s: "sparks", n: "Einsamkeit · Game", sub: "bis 18.1. · Studi 3 T",                             p: { jan: 1 }, fl: { jan: 3 } },
         { id: "q1-einsamkeit-review",    s: "sparks", n: "Einsamkeit · Review, Interactives, Video", sub: "je 0,5 T · bis 18.1.",                p: { jan: 1.5 } },
         { id: "q1-einsamkeit-marketing", s: "sparks", n: "Einsamkeit · Marketing",     sub: "Landingpage 11.1. · Newsletter + Insta-Ads 18.1. · Social-Serie + Flyer 31.1. · Newsletter 28.2.", p: { jan: 5.5, feb: 0.5 } },
         { id: "q1-mythos-brief",         s: "sparks", n: "Mythos · Brief",             sub: "Release 15.2.",                                     p: { jan: 1 } },
@@ -160,7 +160,7 @@ window.PLAN = {
       outsourcing: {
         freelance: [
           { t: "Didacta · Print",            v: "8 T",   s: "Jan, bis 22.1." },
-          { t: "Einsamkeit · Spark Content", v: "3 T",   s: "Jan · Studi" },
+          { t: "Einsamkeit · Game", v: "3 T",   s: "Jan · Studi" },
           { t: "Klassenrat · Interactive",   v: "3 T",   s: "Jan · Ebba" },
           { t: "Klassenrat · Video",         v: "1,5 T", s: "Feb · Studi" }
         ],
