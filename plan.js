@@ -141,7 +141,6 @@ window.PLAN = {
 
         { id: "q1-didacta-print",        s: "strat",  n: "Didacta · Print",            sub: "bis 22.1. · 8 T Freelance",                         p: { jan: 8 }, fl: { jan: 8 } },
         { id: "q1-academy-sparring",     s: "strat",  n: "Academy · Sparring",         sub: "im Feb",                                            p: { feb: 1 } },
-        { id: "q1-academy-brand",        s: "strat",  n: "Academy · Sparring Brand",   sub: "ab Feb",                                            p: { feb: 0.5, "mär": 0.5 } },
         { id: "q1-ui-branding",          s: "strat",  n: "UI Branding",                sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
         { id: "q1-landing-page-iteration", s: "strat", n: "Landing Page · Iteration",  sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
 
