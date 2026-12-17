@@ -139,7 +139,7 @@ window.PLAN = {
         { id: "q1-support-marketing",    s: "base",   n: "Support-Marketing",          sub: "0,5 T pro Woche, wie Q4",                           p: { jan: 1.5, feb: 2, "mär": 2 } },
         { id: "q1-okr-1",                s: "base",   n: "OKR 1 · Sparring",           sub: "je 1 T im Jan und Feb",                             p: { jan: 1, feb: 1 } },
 
-        { id: "q1-didacta-print",        s: "strat",  n: "Didacta · Print",            sub: "bis 22.1. · 8 T Freelance",                         p: { jan: 8 }, fl: { jan: 8 } },
+        { id: "q1-didacta-print",        s: "strat",  n: "Didacta · Print",            sub: "bis 22.1. · 8 T Freelance",                         p: { jan: 7 }, fl: { jan: 8 } },
         { id: "q1-academy-sparring",     s: "strat",  n: "Academy · Sparring",         sub: "im Feb",                                            p: { feb: 1 } },
         { id: "q1-ui-branding",          s: "strat",  n: "UI Branding",                sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
         { id: "q1-landing-page-iteration", s: "strat", n: "Landing Page · Iteration",  sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
@@ -170,7 +170,7 @@ window.PLAN = {
 
       notes: [
         "<b>Monate geschätzt:</b> Wo nur ein Thema ohne Datum stand, ist die Verteilung ein Vorschlag (z. B. Mythos Interactive Jan/Feb, „ab Feb“ auf Feb und März verteilt).",
-        "<b>Januar ist überbucht:</b> 25 T geplant bei 15 Arbeitstagen (11.–29.1.). Allein Didacta braucht 8 T bis 22.1.",
+        "<b>Januar ist überbucht:</b> 24 T geplant bei 15 Arbeitstagen (11.–29.1.). Allein Didacta braucht 7 T bis 22.1.",
         "<b>Kapazität:</b> Urlaub noch nicht abgezogen. 8.3. (Frauentag, Berlin) und Ostern 26./29.3. sind schon raus.",
         "<b>Ausgleichstage:</b> 5 T aus 2026 sind offen und müssen 2027 genommen werden.",
         "<b>Releases:</b> Einsamkeit 15.1. · Klassenrat W1 Feb (5.2.) · Mythos 15.2."
