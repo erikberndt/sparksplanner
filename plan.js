@@ -107,8 +107,7 @@ window.PLAN = {
     /* ---------------------------------------------------------------
        Personen-Dashboard Q1/27: nächste Planung von member1
        Eigene Zeilen-ids (q1-…), damit die Ist-Stunden je Quartal getrennt
-       zählen. Bisher nur die laufenden Pakete; DS · Strat und DS · Sparks
-       stehen als leere Überschriften da und werden im Januar geplant.
+       zählen. Planung von member1 vom 17.12.2026.
        Januar-Werte aus der alten Planung (Okt–Jan), als Merkzettel:
          Pitch V1 1 T · Einsamkeit-Kampagne 1 T + Agentur 2 T ·
          Mythos-Support 1 T · Mythos-Kampagne 1 T + Agentur 2 T ·
@@ -118,8 +117,8 @@ window.PLAN = {
       type: "person",
       title: "member1",
       tab: "Q1/27",
-      freelanceBudget: 0,      // noch nicht festgelegt
-      emptyNote: "wird im Januar geplant",
+      freelanceBudget: 15.5,   // noch nicht bestätigt: Summe der geplanten Freelance-Tage
+      emptyNote: "wird noch geplant",
 
       // cap ohne Urlaub; Feb/Mär = Arbeitstage abzüglich 8.3. (Frauentag Berlin) und Ostern 26./29.3.
       months: [
@@ -135,15 +134,44 @@ window.PLAN = {
       },
 
       rows: [
-        { id: "q1-other-stuff",         s: "base",   n: "Other stuff",              sub: "Sonstiges, ungeplant",                 p: {} },
-        { id: "q1-meetings",            s: "base",   n: "Meetings",                 sub: "0,5 T pro Woche",                      p: { jan: 1.5, feb: 2, "mär": 2 } },
-        { id: "q1-support-marketing",   s: "base",   n: "Support-Marketing",        sub: "0,5 T pro Woche, getimeboxed",         p: { jan: 1.5, feb: 2, "mär": 2 } }
+        { id: "q1-other-stuff",          s: "base",   n: "Other stuff",                sub: "Sonstiges, ungeplant",                              p: {} },
+        { id: "q1-meetings",             s: "base",   n: "Meetings",                   sub: "0,5 T pro Woche",                                   p: { jan: 1.5, feb: 2, "mär": 2 } },
+        { id: "q1-support-marketing",    s: "base",   n: "Support-Marketing",          sub: "0,5 T pro Woche, wie Q4",                           p: { jan: 1.5, feb: 2, "mär": 2 } },
+        { id: "q1-okr-1",                s: "base",   n: "OKR 1 · Sparring",           sub: "je 1 T im Jan und Feb",                             p: { jan: 1, feb: 1 } },
+
+        { id: "q1-didacta-print",        s: "strat",  n: "Didacta · Print",            sub: "bis 22.1. · 8 T Freelance",                         p: { jan: 8 }, fl: { jan: 8 } },
+        { id: "q1-academy-sparring",     s: "strat",  n: "Academy · Sparring",         sub: "im Feb",                                            p: { feb: 1 } },
+        { id: "q1-academy-brand",        s: "strat",  n: "Academy · Sparring Brand",   sub: "ab Feb",                                            p: { feb: 0.5, "mär": 0.5 } },
+        { id: "q1-ui-branding",          s: "strat",  n: "UI Branding",                sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
+        { id: "q1-landing-page-iteration", s: "strat", n: "Landing Page · Iteration",  sub: "ab Feb",                                            p: { feb: 1, "mär": 1 } },
+
+        { id: "q1-einsamkeit-content",   s: "sparks", n: "Einsamkeit · Spark Content", sub: "bis 18.1. · Studi 3 T",                             p: { jan: 1 }, fl: { jan: 3 } },
+        { id: "q1-einsamkeit-review",    s: "sparks", n: "Einsamkeit · Review, Interactives, Video", sub: "je 0,5 T · bis 18.1.",                p: { jan: 1.5 } },
+        { id: "q1-einsamkeit-marketing", s: "sparks", n: "Einsamkeit · Marketing",     sub: "Landingpage 11.1. · Newsletter + Insta-Ads 18.1. · Social-Serie + Flyer 31.1. · Newsletter 28.2.", p: { jan: 5.5, feb: 0.5 } },
+        { id: "q1-mythos-brief",         s: "sparks", n: "Mythos · Brief",             sub: "Release 15.2.",                                     p: { jan: 1 } },
+        { id: "q1-mythos-interactive",   s: "sparks", n: "Mythos · Interactive",       sub: "Release 15.2.",                                     p: { jan: 1, feb: 2 } },
+        { id: "q1-mythos-review",        s: "sparks", n: "Mythos · Review",            sub: "vor Release 15.2.",                                 p: { feb: 1 } },
+        { id: "q1-mythos-marketing",     s: "sparks", n: "Mythos · Marketing-Support", sub: "für die Kampagne",                                  p: { feb: 2 } },
+        { id: "q1-klassenrat-video",     s: "sparks", n: "Klassenrat · Video",         sub: "Anbahnung Schnitt im Jan · Aufnahme + Schnitt im Feb, Studi 1,5 T", p: { jan: 0.5, feb: 1.5 }, fl: { feb: 1.5 } },
+        { id: "q1-klassenrat-briefing",  s: "sparks", n: "Klassenrat · Briefing Illus", sub: "",                                                 p: { jan: 0.5 } },
+        { id: "q1-klassenrat-interactive", s: "sparks", n: "Klassenrat · Interactive", sub: "Ebba 3 T",                                          p: { jan: 2 }, fl: { jan: 3 } },
+        { id: "q1-wald",                 s: "sparks", n: "Wald",                       sub: "Start im Feb, erstmal 2 T",                         p: { feb: 2 } }
       ],
 
-      outsourcing: { freelance: [], agentur: [], team: [] },
+      outsourcing: {
+        freelance: [
+          { t: "Didacta · Print",            v: "8 T",   s: "Jan, bis 22.1." },
+          { t: "Einsamkeit · Spark Content", v: "3 T",   s: "Jan · Studi" },
+          { t: "Klassenrat · Interactive",   v: "3 T",   s: "Jan · Ebba" },
+          { t: "Klassenrat · Video",         v: "1,5 T", s: "Feb · Studi" }
+        ],
+        agentur: [],
+        team: []
+      },
 
       notes: [
-        "<b>Entwurf:</b> Nur die laufenden Pakete sind übernommen (0,5 T pro Woche). DS · Strat und DS · Sparks werden im Januar geplant.",
+        "<b>Monate geschätzt:</b> Wo nur ein Thema ohne Datum stand, ist die Verteilung ein Vorschlag (z. B. Mythos Interactive Jan/Feb, „ab Feb“ auf Feb und März verteilt).",
+        "<b>Januar ist überbucht:</b> 25 T geplant bei 15 Arbeitstagen (11.–29.1.). Allein Didacta braucht 8 T bis 22.1.",
         "<b>Kapazität:</b> Urlaub noch nicht abgezogen. 8.3. (Frauentag, Berlin) und Ostern 26./29.3. sind schon raus.",
         "<b>Ausgleichstage:</b> 5 T aus 2026 sind offen und müssen 2027 genommen werden.",
         "<b>Releases:</b> Einsamkeit 15.1. · Klassenrat W1 Feb (5.2.) · Mythos 15.2."
@@ -194,7 +222,7 @@ window.PLAN = {
           ag: { marketing: 4 },
           notes: { marketing: "Kampagne" },
           who: { contenterarbeitung: "Hannah, Susanne, Jorina, Jessi" },
-          from: { interactive: ["r_einsamkeit-interactive", "r_einsamkeit-game"], marketing: ["r_einsamkeit-kampagne", "q1-einsamkeit-kampagne"] }
+          from: { interactive: ["r_einsamkeit-interactive", "r_einsamkeit-game"], marketing: ["r_einsamkeit-kampagne", "q1-einsamkeit-marketing"] }
         },
         {
           id: "mythos", n: "Mythos Neutralität", partner: "Robert Bosch",
@@ -217,7 +245,7 @@ window.PLAN = {
             "Kathinka lädt im Dez zum Briefing-Feedback ein (Gina, Paul)",
             "Sarah & Stephan stimmen die erweiterte Kampagne ab (Plakate vor Schulen, Robert-Bosch-Initiativen: tbd)"
           ],
-          from: { interactive: ["r_mythos-support", "q1-mythos-support"], briefing: ["r_mythos-support", "q1-mythos-support"] }
+          from: { interactive: ["r_mythos-support", "q1-mythos-interactive"], briefing: ["r_mythos-support", "q1-mythos-brief"], iteration: ["q1-mythos-review"], marketing: ["q1-mythos-marketing"] }
         },
         {
           id: "klassenrat", n: "Klassenrat", partner: "DeGeDe",
@@ -225,7 +253,7 @@ window.PLAN = {
           sub: "Marktplatz-Spark mit klassischem Marketingpaket.",
           test: "tbd", release: "W1 Februar",
           t:  { contentsupport: 3, interactive: 3, briefing: 1, marketing: 3, einpflegen: 1, iteration: 2, dev: 1 },
-          from: { interactive: ["r_klassenrat-support", "q1-klassenrat-interactive"], briefing: ["r_klassenrat-support", "q1-klassenrat-interactive"], marketing: ["r_klassenrat-marketing"] }
+          from: { interactive: ["r_klassenrat-support", "q1-klassenrat-interactive"], briefing: ["r_klassenrat-support", "q1-klassenrat-briefing"], marketing: ["r_klassenrat-marketing"] }
         }
       ]
     }
